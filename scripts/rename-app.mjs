@@ -45,4 +45,11 @@ updateFile('index.html', (src) =>
     .replace(/name="apple-mobile-web-app-title" content=".*?"/, `name="apple-mobile-web-app-title" content="${config.shortName}"`)
 );
 
+updateFile('capacitor.config.json', (src) => {
+  const parsed = JSON.parse(src);
+  parsed.appId = config.appId;
+  parsed.appName = config.name;
+  return JSON.stringify(parsed, null, 2) + '\n';
+});
+
 console.log(`Done. Current config: ${config.appId} / ${fullTitle}`);

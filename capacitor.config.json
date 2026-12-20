@@ -1,0 +1,13 @@
+{
+  "appId": "com.example.notsy",
+  "appName": "Notsy",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

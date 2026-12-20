@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import type { LanguageCode, SpeechLang } from '../types/notsy';
 import type { Translations } from '../i18n/translations';
-import { runNoteAction, transcribeAudioFile } from '../services/api';
+import { runNoteAction, transcribeAudioFile, wsUrl } from '../services/api';
 
 type VoiceTab = 'dictate' | 'liveChat' | 'liveTranslate' | 'uploadAudio';
 
@@ -160,13 +160,12 @@ export const VoiceStudioModal: React.FC<VoiceStudioModalProps> = ({
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
 
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const qs = new URLSearchParams({
         mode,
         lang: speechLang,
         target: targetLang,
       });
-      const ws = new WebSocket(`${protocol}//${window.location.host}/ws/live?${qs.toString()}`);
+      const ws = new WebSocket(wsUrl(`/ws/live?${qs.toString()}`));
       wsRef.current = ws;
 
       const inputCtx = new AudioContext({ sampleRate: 16000 });

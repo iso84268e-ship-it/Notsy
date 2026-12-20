@@ -27,3 +27,11 @@
 
 ## 6. Printable PDF Export
 - Uses browser print (`@media print` ruled-paper stylesheet) instead of client PDF canvas rasterizers so Arabic cursive shaping, diacritics, and yellow marker highlights stay crisp and searchable.
+
+## 7. Mobile Packaging (Capacitor Android APK & iOS IPA) & Bun CI
+- **CI fix:** This repository ships with `bun.lock` and no `package-lock.json`, so `npm ci` failed immediately on GitHub Actions. Both `.github/workflows/ci.yml` and `.github/workflows/release.yml` now use `oven-sh/setup-bun@v2` + `bun install --frozen-lockfile || bun install`.
+- **Android APK & iOS IPA:** Local container lacks Android SDK, Java/Gradle, and macOS/Xcode. `.github/workflows/release.yml` packages the built `dist/` bundle via Capacitor 7 (`capacitor.config.json`) on GitHub runners:
+  - `ubuntu-latest` builds `Notsy-Android-Debug.apk` (installable directly on Android devices).
+  - `macos-latest` builds `Notsy-iOS-Unsigned.ipa` (iOS uses `.ipa`, not `.apk`; unsigned IPAs require Apple signing or sideloading via AltStore/Sideloadly).
+- **Backend URL:** `src/services/api.ts` supports optional `VITE_API_BASE_URL` so native builds can point to a hosted Notsy backend for AI while remaining 100% offline-capable locally.
+

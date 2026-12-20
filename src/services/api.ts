@@ -16,6 +16,21 @@ export interface ActionResult {
   promptVersion: string;
 }
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+
+export function apiUrl(path: string): string {
+  return API_BASE ? `${API_BASE}${path}` : path;
+}
+
+export function wsUrl(path: string): string {
+  if (API_BASE) {
+    const base = API_BASE.replace(/^http:/i, 'ws:').replace(/^https:/i, 'wss:');
+    return `${base}${path}`;
+  }
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${protocol}//${window.location.host}${path}`;
+}
+
 async function readErrorMessage(res: Response): Promise<string> {
   try {
     const data = (await res.json()) as { error?: string };
@@ -31,7 +46,7 @@ export async function runSmartSave(
   uiLanguage: 'ar' | 'en',
   signal?: AbortSignal
 ): Promise<SmartSaveResult> {
-  const res = await fetch('/api/ai/smart-save', {
+  const res = await fetch(apiUrl('/api/ai/smart-save'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text, uiLanguage }),
@@ -48,7 +63,7 @@ export async function runNoteAction(
   targetLang?: 'ar' | 'en',
   signal?: AbortSignal
 ): Promise<ActionResult> {
-  const res = await fetch('/api/ai/action', {
+  const res = await fetch(apiUrl('/api/ai/action'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action, text, uiLanguage, targetLang }),
@@ -67,7 +82,7 @@ export async function streamExplainNote(
   },
   signal?: AbortSignal
 ): Promise<void> {
-  const res = await fetch('/api/ai/explain', {
+  const res = await fetch(apiUrl('/api/ai/explain'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text, uiLanguage }),
@@ -123,7 +138,7 @@ export async function askAssistant(payload: {
   places?: MapsPlace[];
   model?: string;
 }> {
-  const res = await fetch('/api/ai/ask', {
+  const res = await fetch(apiUrl('/api/ai/ask'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -137,7 +152,7 @@ export async function synthesizeSpeech(
   voice: 'Kore' | 'Puck' | 'Charon' | 'Fenrir' | 'Zephyr' = 'Kore',
   language?: string
 ): Promise<{ audioBase64: string; mimeType: string; model: string }> {
-  const res = await fetch('/api/ai/tts', {
+  const res = await fetch(apiUrl('/api/ai/tts'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text, voice, language }),
@@ -151,7 +166,7 @@ export async function transcribeAudioFile(
   mimeType: string,
   language?: string
 ): Promise<{ transcript: string; model: string }> {
-  const res = await fetch('/api/ai/transcribe', {
+  const res = await fetch(apiUrl('/api/ai/transcribe'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ data, mimeType, language }),
@@ -167,7 +182,7 @@ export async function analyzeUploadedMedia(payload: {
   prompt?: string;
   uiLanguage: 'ar' | 'en';
 }): Promise<{ content: string; model: string }> {
-  const res = await fetch('/api/ai/analyze-media', {
+  const res = await fetch(apiUrl('/api/ai/analyze-media'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
