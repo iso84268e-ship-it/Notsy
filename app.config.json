@@ -1,0 +1,13 @@
+{
+  "appId": "com.example.notsy",
+  "name": "Notsy",
+  "arabicName": "نوتسي",
+  "shortName": "Notsy",
+  "taglineEn": "Write or say anything. Notsy keeps what matters.",
+  "taglineAr": "اكتب أو قول أي حاجة. نوتسي بيحفظ لك المهم.",
+  "themeColor": "#2F3FE4",
+  "backgroundColor": "#FBFCFF",
+  "darkBackgroundColor": "#0F1433",
+  "version": "1.0.0",
+  "trashRetentionDays": 30
+}

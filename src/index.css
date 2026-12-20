@@ -1,0 +1,200 @@
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+@import "@fontsource/amiri/400.css";
+@import "@fontsource/amiri/700.css";
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #FBFCFF;
+  --paper-alt: #F4F7FC;
+  --rules: #D6E2F5;
+  --ink: #1B2250;
+  --muted: #5B648F;
+  --pen-blue: #2F3FE4;
+  --pen-blue-hover: #2433C4;
+  --cta-text: #FFFFFF;
+  --highlighter: #FFE04D;
+  --highlighter-text: #1B2250;
+  --margin-red: #E5566B;
+  --margin-line: rgba(229, 86, 107, 0.35);
+  --surface-hover: rgba(47, 63, 228, 0.06);
+  --surface-active: rgba(47, 63, 228, 0.11);
+}
+
+.dark {
+  --paper: #0F1433;
+  --paper-alt: #141A3F;
+  --rules: #222C63;
+  --ink: #E9EDFF;
+  --muted: #9AA5D9;
+  --pen-blue: #8C9BFF;
+  --pen-blue-hover: #A3B0FF;
+  --cta-text: #0F1433;
+  --highlighter: rgba(255, 214, 64, 0.32);
+  --highlighter-text: #FFF8D6;
+  --margin-red: #FF8A9B;
+  --margin-line: rgba(255, 138, 155, 0.35);
+  --surface-hover: rgba(140, 155, 255, 0.10);
+  --surface-active: rgba(140, 155, 255, 0.16);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: var(--pen-blue);
+  }
+}
+
+.font-notebook-title {
+  font-family: 'Amiri', 'IBM Plex Sans Arabic', Georgia, serif;
+}
+
+.font-notebook-ui {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+/* Signature ruled notebook paper lines */
+.ruled-paper {
+  background-color: var(--paper);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 31px,
+    var(--rules) 31px,
+    var(--rules) 32px
+  );
+  background-size: 100% 32px;
+  line-height: 32px;
+}
+
+.ruled-paper-textarea {
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 31px,
+    var(--rules) 31px,
+    var(--rules) 32px
+  );
+  background-size: 100% 32px;
+  background-attachment: local;
+  line-height: 32px;
+}
+
+/* Signature animated marker highlighter stroke */
+@keyframes markerSweep {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.marker-highlight {
+  position: relative;
+  display: inline;
+  color: var(--highlighter-text);
+  z-index: 0;
+  padding: 1px 3px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background: linear-gradient(
+    180deg,
+    transparent 8%,
+    var(--highlighter) 14%,
+    var(--highlighter) 92%,
+    transparent 96%
+  );
+}
+
+.marker-highlight-animate {
+  position: relative;
+  display: inline;
+  color: var(--highlighter-text);
+  z-index: 0;
+  padding: 1px 3px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background: linear-gradient(
+    180deg,
+    transparent 8%,
+    var(--highlighter) 14%,
+    var(--highlighter) 92%,
+    transparent 96%
+  );
+  transform-origin: right center;
+  animation: markerSweep 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[dir='ltr'] .marker-highlight-animate {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-highlight-animate {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Print / PDF Export styling */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    color: #1b2250 !important;
+  }
+  .print-full {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    height: auto !important;
+    border: none !important;
+  }
+  .marker-highlight,
+  .marker-highlight-animate {
+    background: #ffe04d !important;
+    color: #1b2250 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Subtle notebook scrollbars */
+.notebook-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.notebook-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--rules);
+  border-radius: 9999px;
+}
+.notebook-scroll::-webkit-scrollbar-track {
+  background-color: transparent;
+}

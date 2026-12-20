@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Package web build & checksum
+        run: |
+          tar -czf notsy-web-${{ github.ref_name }}.tar.gz -C dist .
+          sha256sum notsy-web-${{ github.ref_name }}.tar.gz > checksums.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notsy-web
+          path: |
+            notsy-web-*.tar.gz
+            checksums.txt
+
+  publish-release:
+    needs: build-web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: notsy-web
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            notsy-web-*.tar.gz
+            checksums.txt

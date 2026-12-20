@@ -1,0 +1,6 @@
+{
+  "name": "Notsy — نوتسي",
+  "description": "Write or say anything. Notsy keeps what matters. An Arabic-first (RTL) and English (LTR) offline-first AI notebook with marker-style highlights, live voice dictation, summaries, tasks, and step-by-step explanations.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
